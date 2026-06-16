@@ -23,11 +23,6 @@ export default {
         maxTokens: 4096,
         inputPrice: 0.005,
         outputPrice: 0.015,
-        vision: {
-          enabled: true,
-          allowBase64: true,
-          allowUrl: true,
-        },
         isDefault: true,
         description: `Comparable performance to Grok 2 but with improved efficiency, speed and capabilities.`,
         group: 'Grok',
