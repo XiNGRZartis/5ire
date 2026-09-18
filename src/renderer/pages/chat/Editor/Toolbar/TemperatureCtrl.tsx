@@ -36,8 +36,7 @@ export default function TemperatureCtrl({
   const { t } = useTranslation();
   const [open, setOpen] = useState<boolean>(false);
   const providerName = useSettingsStore((state) => state.api).provider;
-  const updateChat = useChatStore((state) => state.updateChat);
-  const editChat = useChatStore((state) => state.editChat);
+  const editStage = useChatStore((state) => state.editStage);
   const [maxTemperature, setMaxTemperature] = useState<number>(0);
   const [minTemperature, setMinTemperature] = useState<number>(0);
   const [temperature, setTemperature] = useState<number>(0);
@@ -49,7 +48,7 @@ export default function TemperatureCtrl({
     Mousetrap.bind('mod+shift+5', () =>
       setOpen((prevOpen) => {
         return !prevOpen;
-      })
+      }),
     );
     const provider = ctx.getProvider();
     setMinTemperature(provider.chat.temperature.min);
@@ -62,16 +61,10 @@ export default function TemperatureCtrl({
 
   const updateTemperature = (
     ev: ChangeEvent<HTMLInputElement>,
-    data: SliderOnChangeData
+    data: SliderOnChangeData,
   ) => {
     const $temperature = data.value;
-    if (chat.isPersisted) {
-      updateChat({ id: chat.id, temperature: $temperature });
-      debug('Update CtxMessages', $temperature);
-    } else {
-      editChat({ temperature: $temperature });
-      debug('Edit CtxMessages', $temperature);
-    }
+    editStage(chat.id, { temperature: $temperature });
     setTemperature($temperature);
     window.electron.ingestEvent([{ app: 'modify-temperature' }]);
   };
@@ -118,7 +111,7 @@ export default function TemperatureCtrl({
                   maxTemperature - 0.2
                 } will make the output more creative and unpredictable, while lower values like ${
                   minTemperature + 0.2
-                } will make it more precise.`
+                } will make it more precise.`,
               )}
             </div>
           </Field>
